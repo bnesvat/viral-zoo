@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Viral Zoo: play two games now</title>
+<meta name="description" content="Dodge the flashes with Vera Famous, or help Otto Focus hold eight things. Two free mini games from Viral Zoo. Nothing to install.">
+<meta name="theme-color" content="#14121f">
+<link rel="canonical" href="https://viralzoo.space/play/">
+<link rel="icon" href="../img/favicon.png"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<meta name="apple-itunes-app" content="app-id=6853349688, app-clip-bundle-id=app.viralzoo.game.Clip, app-clip-display=card">
+<meta property="og:title" content="Two Viral Zoo games. Play now."><meta property="og:description" content="Dodge the flashes with Vera, or help Otto hold eight things. Nothing to install."><meta property="og:image" content="https://viralzoo.space/play/share.png"><meta property="og:url" content="https://viralzoo.space/play/"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="bowlby-one.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bowlby One";src:url(bowlby-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overscroll-behavior:none}
+body{background:#14121f;color:#14121f;font:600 16px/1.35 Figtree,system-ui,sans-serif;display:grid;place-items:center;overflow:hidden;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px)}
+button,a.btn{font:800 18px/1.1 Figtree,system-ui,sans-serif;color:#14121f;border:0;border-radius:16px;min-height:56px;padding:0 22px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+button:focus-visible,a:focus-visible{outline:4px solid #2f7bff;outline-offset:2px}
+h1,h2,.big{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
+#phone{position:relative;height:100%;width:min(100%,calc(100dvh*.62));overflow:hidden;background:#14121f;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;container-type:size}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#pick{position:absolute;inset:0;display:grid;grid-template-rows:1fr 1fr}
+.half{position:relative;border-radius:0;padding:0;min-height:0;display:block;width:100%;background:none;overflow:hidden;font-weight:600}
+.half:focus-visible{outline-offset:-6px}
+.half b{position:absolute;left:20px;right:20px;top:18px;text-align:left;font:400 min(8cqw,5.2cqh)/1 "Bowlby One",Impact,sans-serif}#pv b{top:calc(46px + var(--t))}
+.half i{position:absolute;bottom:20px;font:800 18px/1 Figtree,sans-serif;background:#14121f;color:#fff;border-radius:16px;padding:18px 22px;display:inline-flex;gap:10px;align-items:center}#pv i{left:18px}#po i{right:18px;bottom:calc(20px + var(--b))}
+.half:active i{transform:scale(.95)}
+#logo{position:absolute;left:20px;top:calc(14px + var(--t));font:400 19px/1 "Bowlby One",Impact,sans-serif;pointer-events:none;z-index:2}
+#top{position:absolute;left:12px;right:12px;top:calc(12px + var(--t));display:flex;gap:8px;align-items:center;pointer-events:none;z-index:2}
+#top button{pointer-events:auto;width:46px;min-height:46px;padding:0;background:#14121f;color:#fff}
+#pot{margin-right:auto;background:#14121f;color:#fff;border-radius:23px;min-height:46px;padding:0 17px 0 13px;display:flex;align-items:center;gap:8px;font:400 18px/1 "Bowlby One",Impact,sans-serif;font-variant-numeric:tabular-nums}
+#pot svg{width:21px;height:19px}#pot path{fill:#ff3b5c}
+.card{position:absolute;left:12px;right:12px;bottom:calc(14px + var(--b));z-index:3;background:#14121f;color:#fff;border-radius:26px;padding:18px 16px 16px;display:grid;gap:12px;animation:up .3s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes up{from{transform:translateY(60%);opacity:0}}
+.card h2{font-size:25px}.card p{margin:0;font-size:17px;line-height:1.35}
+.card .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gold{background:#ffd23f}.white{background:#fff}
+#rl{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 14px}#rl b{color:#ffd23f;font-weight:800;font-size:18px}
+#more{display:flex;align-items:center;gap:12px;border-top:2px solid rgba(255,255,255,.14);padding-top:14px}#more span{flex:1;font-weight:700;line-height:1.25}
+#get{background:#ff3b5c;color:#fff;min-height:48px;font-size:16px;padding:0 18px}#get[hidden]+*{display:none}
+#ov{z-index:4;pointer-events:none}
+@media(max-height:560px){.card{padding:12px;gap:8px}.card h2{font-size:21px}button{min-height:48px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="phone">
+<section id="pick" aria-label="Pick a game"><canvas id="pc" aria-hidden="true" style="z-index:0"></canvas>
+<button class="half" id="pv"><b>Dodge the flash</b><i><svg width="13" height="15" viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1v16l14-8z" fill="#ffd23f"/></svg>Play Vera</i></button>
+<button class="half" id="po"><b>Hold eight things</b><i><svg width="13" height="15" viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1v16l14-8z" fill="#ffd23f"/></svg>Play Otto</i></button>
+<div id="logo">Viral Zoo</div></section>
+<section id="game" hidden aria-label="Game"><canvas id="cv"></canvas>
+<div id="top"><div id="pot" aria-live="off"><svg viewBox="0 0 46 42" aria-hidden="true"><path d="M23 40C9 29 2 22 2 13 2 6 7 2 13 2c4 0 8 2 10 6 2-4 6-6 10-6 6 0 11 4 11 11 0 9-7 16-21 27z"/></svg><span id="pn">0</span></div>
+<button id="snd" aria-label="Sound" aria-pressed="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path id="wave" d="M17 8.5a5 5 0 0 1 0 7"/></svg></button>
+<button id="back" aria-label="Back to both games"><svg width="18" height="18" viewBox="0 0 20 20" stroke="#fff" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div>
+<div id="how" class="card"><h2 id="hn"></h2><p id="hg"></p><button id="go" class="gold">Start</button></div>
+<div id="res" class="card" hidden role="status"><div id="rl"><h2 id="rt"></h2><b id="rs"></b></div><p id="rb"></p><div class="row"><button id="again" class="gold">Play again</button><button id="other" class="white"></button></div>
+<div id="more"><span id="mt"></span><button id="get" hidden>Get it free</button></div></div></section>
+<canvas id="ov" hidden aria-hidden="true"></canvas>
+</main>
+<script src="clip.js"></script>
+</body>
+</html>
